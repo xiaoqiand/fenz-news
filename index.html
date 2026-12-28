@@ -10,6 +10,13 @@
 <meta property="og:title" content="Fenz News 安全快讯">
 <meta property="og:description" content="Fenz.AI 出品的中文安全快讯与每日视频解读。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://news.fenz.ai/">
+<link rel="canonical" href="https://news.fenz.ai/">
+<link rel="alternate" type="application/rss+xml" title="Fenz News RSS" href="/rss.xml">
+<link rel="alternate" type="application/json" title="Fenz News JSON Feed" href="/feed.json">
+<link rel="alternate" type="text/markdown" title="LLM 友好语料" href="/llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<!--LD-->
 <style>
 :root{color-scheme:dark;
  --bg:#08070a;--bg2:#0b0a0e;--pn:#111015;--p2:#17161d;--p3:#201e28;--ln:#262430;--ln2:#332f3e;
@@ -145,6 +152,7 @@ h1.pgt{font:600 clamp(28px,4vw,40px)/1.2 var(--serif);text-wrap:balance;letter-s
 .v{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 15px;padding:15px 0;border-bottom:1px solid var(--ln);align-items:center;transition:color .2s}.v>b{font:600 27px/1 var(--serif);color:var(--red);font-variant-numeric:tabular-nums}.v strong{display:block;font-weight:600;line-height:1.45}.v small{font-size:14px;color:var(--fnt)}.v:hover strong{color:var(--am)}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px}.cal a{background:linear-gradient(165deg,var(--pn),var(--bg2));border:1px solid var(--ln);border-radius:18px;padding:17px;transition:transform .2s,border-color .2s}.cal a:hover{border-color:var(--am);transform:translateY(-2px)}.cal b{font:600 30px/1.05 var(--serif)}.cal small{color:var(--fnt);font-size:14px;margin-left:8px}.cal p{font-size:15px;color:var(--dim);margin-top:9px;line-height:1.5}.cal em{font-style:normal;display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:13px;color:var(--am)}
 footer{margin-top:52px;border-top:1px solid var(--ln);padding-top:20px;font-size:13.5px;color:var(--fnt);line-height:1.7}footer a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}footer a:hover{color:var(--am)}
+.arch{margin-top:16px;display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px}.arch b{width:100%;color:var(--dim);font-weight:600;margin-bottom:2px}.arch a{color:var(--fnt);text-decoration:none}.arch a:hover{color:var(--am)}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#231704;border-radius:11px;padding:10px 20px;font-size:15px;font-weight:500;visibility:hidden;z-index:50;box-shadow:var(--shadow)}#toast.on{visibility:visible;animation:pop .25s var(--ease)}
 .mt{display:none}
 @media(max-width:1180px){#app{grid-template-columns:210px minmax(0,1fr)}#rail{display:none}}
@@ -160,7 +168,8 @@ footer{margin-top:52px;border-top:1px solid var(--ln);padding-top:20px;font-size
 <main>
 <label class="find"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜索事件、厂商或 CVE 编号" aria-label="搜索快讯" autocomplete="off"><kbd>/</kbd></label>
 <div id="view"></div>
-<footer><p>Fenz News 由 <a href="https://www.fenz.ai" target="_blank" rel="noopener">Fenz.AI</a> 出品。内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。视频为 AI 生成。</p><p id="feeds" hidden>订阅：<a href="rss.xml">RSS</a> · <a href="feed.json">JSON Feed</a></p></footer>
+<noscript><!--NOSCRIPT--></noscript>
+<footer><p>Fenz News 由 <a href="https://www.fenz.ai" target="_blank" rel="noopener">Fenz.AI</a> 出品。内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。视频为 AI 生成。</p><p>给机器阅读：<a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">站点地图</a> · <a href="/rss.xml">RSS</a> · <a href="/feed.json">JSON Feed</a></p><nav class="arch" aria-label="日报归档"><!--DAYS--></nav></footer>
 </main>
 <aside id="rail" aria-label="数据概览"></aside>
 </div>

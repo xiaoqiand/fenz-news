@@ -1,0 +1,35 @@
+# Fenz News（https://news.fenz.ai）
+
+> Fenz.AI 出品的中文网络安全快讯：每日汇集漏洞、数据泄露、网络攻击、供应链、AI 与 Web3 安全事件，每条附原始来源与 Fenz 审计视角，并配每日视频解读。内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。
+
+- 收录事件：154 条，覆盖 2026-12-06 至 2026-12-28
+- 全量语料：https://news.fenz.ai/llms-full.txt
+- 站点地图：https://news.fenz.ai/sitemap.xml
+- RSS：https://news.fenz.ai/rss.xml ｜ JSON Feed：https://news.fenz.ai/feed.json
+
+## 每日日报（永久链接）
+
+- [2026-12-28 安全日报（3 事）](https://news.fenz.ai/day/2026-12-28.html)：Claude桌面版隐藏设备检测引争议
+- [2026-12-24 安全日报（10 事）](https://news.fenz.ai/day/2026-12-24.html)：PaperCut打印服务器正遭零日攻击
+- [2026-12-23 安全日报（6 事）](https://news.fenz.ai/day/2026-12-23.html)：交易所Paribu热钱包被盗
+- [2026-12-22 安全日报（7 事）](https://news.fenz.ai/day/2026-12-22.html)：美国邮政确认遭网络攻击
+- [2026-12-21 安全日报（10 事）](https://news.fenz.ai/day/2026-12-21.html)：Ivanti云ITSM遭入侵 全球暂停服务
+- [2026-12-20 安全日报（3 事）](https://news.fenz.ai/day/2026-12-20.html)：欧盟联合声明：AI攻击框架已现身
+- [2026-12-19 安全日报（10 事）](https://news.fenz.ai/day/2026-12-19.html)：英国税务局旧漏洞致850万条记录外泄
+- [2026-12-18 安全日报（9 事）](https://news.fenz.ai/day/2026-12-18.html)：今年加密货币被盗额首破百亿美元
+- [2026-12-17 安全日报（7 事）](https://news.fenz.ai/day/2026-12-17.html)：美司法部确认紧急通知系统遭入侵
+- [2026-12-16 安全日报（7 事）](https://news.fenz.ai/day/2026-12-16.html)：Redis开发系统遭入侵 签名密钥被盯上
+- [2026-12-15 安全日报（9 事）](https://news.fenz.ai/day/2026-12-15.html)：趋势科技因NemesIIS泄露伙伴数据
+- [2026-12-14 安全日报（9 事）](https://news.fenz.ai/day/2026-12-14.html)：Etherscan确认部分服务器遭利用
+- [2026-12-13 安全日报（7 事）](https://news.fenz.ai/day/2026-12-13.html)：马里兰州因网络攻击宣布紧急状态
+- [2026-12-12 安全日报（10 事）](https://news.fenz.ai/day/2026-12-12.html)：HashiCorp确认HCP Terraform遭入侵
+- [2026-12-11 安全日报（9 事）](https://news.fenz.ai/day/2026-12-11.html)：微软紧急修复又一个遭利用的IIS漏洞
+- [2026-12-10 安全日报（6 事）](https://news.fenz.ai/day/2026-12-10.html)：美多州失业金系统遭攻击 门户下线
+- [2026-12-09 安全日报（10 事）](https://news.fenz.ai/day/2026-12-09.html)：OpenAI与Anthropic确认密码学存弱点
+- [2026-12-08 安全日报（9 事）](https://news.fenz.ai/day/2026-12-08.html)：Exchange零日遭利用仍无补丁
+- [2026-12-07 安全日报（10 事）](https://news.fenz.ai/day/2026-12-07.html)：NHN Cloud光州AI数据中心遭入侵
+- [2026-12-06 安全日报（3 事）](https://news.fenz.ai/day/2026-12-06.html)：Hydration遭伪造喂价攻击
+
+## 关于 Fenz.AI
+
+Fenz.AI 为智能合约、AI 代理与应用提供安全审计。了解审计服务：https://www.fenz.ai

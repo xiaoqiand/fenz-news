@@ -127,19 +127,148 @@ for f in vdir.iterdir():
         f.unlink()
 
 # —— 产物 ——
-shutil.copy(HERE / 'index.html', out / 'index.html')
 if a.cname:
     (out / 'CNAME').write_text(a.cname.strip() + '\n')
 (out / '.nojekyll').write_text('')   # 关掉 Jekyll，确保 videos/ 等原样托管
 
+E = html.escape
+base = a.url.rstrip('/')
+BASE = base or 'https://news.fenz.ai'
+CATN = {'vuln': '漏洞', 'attack': '网络攻击', 'leak': '数据泄露', 'ai': 'AI 安全', 'web3': 'Web3', 'supply': '供应链', 'malware': '恶意软件'}
+md = lambda d: f'{int(d[5:7])}月{int(d[8:])}日'
+vmap = {v['d']: v for v in vids}
+
 js = json.dumps(dict(days=days, items=items, vids=vids), ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"')
 (out / 'data.js').write_text('window.FENZ=' + js.replace('<', '\\u003c') + ';\n')
-base = a.url.rstrip('/')
-(out / 'feed.json').write_text(json.dumps(dict(version='https://jsonfeed.org/version/1.1', title='Fenz News', language='zh-CN',
-    items=[dict(id=n['id'], url=f"{base}/#{n['id']}", title=n['h'], content_text=n['what'] + '\n\nFenz 视角：' + n['view'],
-                date_published=n['d'] + 'T12:00:00+08:00', tags=[n['c']] + n['cve'], external_url=(n['src'] or [''])[0]) for n in items[:60]]), ensure_ascii=False, indent=1))
-E = html.escape
+
+(out / 'feed.json').write_text(json.dumps(dict(version='https://jsonfeed.org/version/1.1', title='Fenz News', language='zh-CN', home_page_url=BASE + '/', feed_url=BASE + '/feed.json',
+    items=[dict(id=n['id'], url=f"{BASE}/day/{n['d']}.html#{n['id']}", title=n['h'], content_text=n['what'] + '\n\nFenz 视角：' + n['view'],
+                date_published=n['d'] + 'T12:00:00+08:00', tags=[CATN.get(n['c'], n['c'])] + n['cve'], external_url=(n['src'] or [''])[0]) for n in items[:60]]), ensure_ascii=False, indent=1))
 rd = lambda d: format_datetime(datetime.strptime(d, '%Y-%m-%d').replace(hour=12, tzinfo=timezone(timedelta(hours=8))))
-(out / 'rss.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Fenz News</title><link>{E(base or "https://www.fenz.ai")}</link><description>安全快讯</description>\n' + '\n'.join(
-    f'<item><title>{E(n["h"])}</title><link>{E(base)}/#{n["id"]}</link><guid isPermaLink="false">{n["id"]}</guid><pubDate>{rd(n["d"])}</pubDate><description>{E(n["what"])}</description></item>' for n in items[:60]) + '\n</channel></rss>\n')
-print(len(items), '条', days[0], '→', days[-1], dict(Counter(n['c'] for n in items)), '| 视频', len(vids), '期', '| 删「中国」', _removed[0], '处')
+(out / 'rss.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Fenz News</title><link>{E(BASE)}/</link><description>Fenz.AI 中文安全快讯</description>\n' + '\n'.join(
+    f'<item><title>{E(n["h"])}</title><link>{E(BASE)}/day/{n["d"]}.html#{n["id"]}</link><guid isPermaLink="false">{n["id"]}</guid><pubDate>{rd(n["d"])}</pubDate><category>{E(CATN.get(n["c"], n["c"]))}</category><description>{E(n["what"])}</description></item>' for n in items[:60]) + '\n</channel></rss>\n')
+
+# —— agent / 爬虫友好层 ——
+daylist = sorted({n['d'] for n in items}, reverse=True)   # 日期降序
+(out / 'day').mkdir(exist_ok=True)
+DAYCSS = ("body{background:#08070a;color:#f4efe6;font:16px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;margin:0}"
+ "a{color:#f0b45a;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:720px;margin:auto;padding:26px 20px 80px}"
+ "header{border-bottom:1px solid #262430;padding-bottom:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;font-size:14px}"
+ "h1{font:600 30px/1.25 'Noto Serif SC',Georgia,serif;margin:22px 0 6px}.lead{color:#b4ab98}"
+ "article{border-top:1px solid #262430;padding:22px 0}h2{font-size:21px;margin:0 0 8px;line-height:1.4}"
+ ".m{font-size:13.5px;color:#857c6d;margin-bottom:8px}.cat{color:#f0b45a;font-weight:600}.hot{color:#ff7a5c;font-weight:700}"
+ "p{margin:8px 0;color:#cfc6b4}.k{color:#f0b45a;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}"
+ ".view{border-left:2px solid #f0b45a;background:#111015;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}"
+ ".src a{display:block;padding:4px 0}.vid{margin:10px 0}.vid video{width:280px;max-width:100%;border-radius:12px;background:#000}"
+ "nav.pn{display:flex;justify-content:space-between;border-top:1px solid #262430;padding-top:16px;margin-top:24px;font-size:14px}"
+ "footer{color:#857c6d;font-size:13px;border-top:1px solid #262430;margin-top:24px;padding-top:14px}")
+
+def day_html(d):
+    evs = [n for n in items if n['d'] == d]
+    i = daylist.index(d)
+    newer = daylist[i - 1] if i > 0 else None
+    older = daylist[i + 1] if i + 1 < len(daylist) else None
+    lead = evs[0]['what'][:140] if evs else ''
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{d} 安全日报", "url": f"{BASE}/day/{d}.html", "inLanguage": "zh-CN",
+          "isPartOf": {"@type": "WebSite", "name": "Fenz News", "url": BASE + "/"},
+          "hasPart": [{"@type": "NewsArticle", "headline": n['h'], "datePublished": d + "T12:00:00+08:00", "inLanguage": "zh-CN",
+                       "articleSection": CATN.get(n['c'], n['c']), "description": n['what'], "url": f"{BASE}/day/{d}.html#{n['id']}",
+                       "keywords": ", ".join([CATN.get(n['c'], n['c'])] + n['cve']),
+                       "isBasedOn": n['src'], "author": {"@type": "Organization", "name": "Fenz.AI"},
+                       "publisher": {"@type": "Organization", "name": "Fenz.AI", "url": "https://www.fenz.ai"}} for n in evs]}
+    v = vmap.get(d)
+    parts = [f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>{E(d)} 安全日报 · 今日{len(evs)}事 | Fenz News</title>',
+             f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(d)} 安全事件日报：{E(lead)}">',
+             f'<link rel="canonical" href="{BASE}/day/{d}.html"><meta name="robots" content="index,follow">',
+             f'<meta property="og:title" content="{E(d)} 安全日报 | Fenz News"><meta property="og:type" content="article"><meta property="og:url" content="{BASE}/day/{d}.html">',
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>',
+             f'<style>{DAYCSS}</style></head><body><div class="wrap">',
+             f'<header><a href="/"><b>Fenz News</b> 安全快讯</a><span>Fenz.AI 出品</span></header>',
+             f'<h1>{E(d)} 安全日报</h1><p class="lead">当天收录 {len(evs)} 起安全事件，每条附来源与 Fenz 审计视角。</p>']
+    if v:
+        src = v.get('zh') or v.get('en')
+        poster = (' poster="/' + E(v['cover']) + '"') if v.get('cover') else ''
+        parts.append('<div class="vid"><div class="k">视频解读</div><video controls preload="none"' + poster + ' src="/' + E(src) + '"></video></div>')
+    for n in evs:
+        parts.append(f'<article id="{n["id"]}"><div class="m"><span class="cat">{E(CATN.get(n["c"], n["c"]))}</span>'
+                     + (' · <span class="hot">已遭利用</span>' if n['x'] else '')
+                     + (f' · CVSS {n["s"]:.1f}' if n['s'] else '')
+                     + (f' · {E(n["cve"][0])}' + (f' 等{len(n["cve"])}个' if len(n['cve']) > 1 else '') if n['cve'] else '') + '</div>')
+        parts.append(f'<h2>{E(n["h"])}</h2><p>{E(n["what"])}</p>')
+        if n['num']:
+            parts.append(f'<p><b>{E(n["num"])}</b></p>')
+        if n['why']:
+            parts.append(f'<p><span class="k">和你有什么关系</span><br>{E(n["why"])}</p>')
+        if n['view']:
+            parts.append(f'<div class="view"><span class="k">Fenz 视角</span><br>{E(n["view"])}</div>')
+        if n['src']:
+            parts.append('<div class="src"><span class="k">来源</span>' + ''.join(f'<a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(u)}</a>' for u in n['src']) + '</div>')
+        parts.append('</article>')
+    pn = '<nav class="pn">' + (f'<a href="/day/{older}.html">← {md(older)}</a>' if older else '<span></span>') + (f'<a href="/day/{newer}.html">{md(newer)} →</a>' if newer else '<span></span>') + '</nav>'
+    parts.append(pn + '<footer>内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。视频为 AI 生成。 · <a href="/">返回首页</a> · <a href="/llms.txt">llms.txt</a></footer></div></body></html>')
+    return ''.join(parts)
+
+for d in daylist:
+    (out / 'day' / f'{d}.html').write_text(day_html(d))
+# 清理窗口外残留的旧日报页（理论上日期只增不减，稳妥起见保留全部；此处不删）
+
+# sitemap.xml
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">'.replace('sitemap.org', 'sitemaps.org')]
+sm.append(f'<url><loc>{BASE}/</loc><lastmod>{daylist[0]}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>')
+for d in daylist:
+    sm.append(f'<url><loc>{BASE}/day/{d}.html</loc><lastmod>{d}</lastmod></url>')
+sm.append('</urlset>')
+(out / 'sitemap.xml').write_text('\n'.join(sm))
+
+# robots.txt —— 欢迎主流 AI 抓取器
+bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
+        'Google-Extended', 'Googlebot', 'Applebot', 'Applebot-Extended', 'Bingbot', 'CCBot', 'Bytespider', 'Amazonbot', 'cohere-ai', 'Meta-ExternalAgent']
+robo = '\n\n'.join(f'User-agent: {b}\nAllow: /' for b in bots) + '\n\nUser-agent: *\nAllow: /\n\n' + f'Sitemap: {BASE}/sitemap.xml\n'
+(out / 'robots.txt').write_text(robo)
+
+# llms.txt（简版索引）+ llms-full.txt（全量语料）
+L = [f'# Fenz News（{BASE}）', '',
+     '> Fenz.AI 出品的中文网络安全快讯：每日汇集漏洞、数据泄露、网络攻击、供应链、AI 与 Web3 安全事件，每条附原始来源与 Fenz 审计视角，并配每日视频解读。内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。',
+     '', f'- 收录事件：{len(items)} 条，覆盖 {days[0]} 至 {days[-1]}', f'- 全量语料：{BASE}/llms-full.txt', f'- 站点地图：{BASE}/sitemap.xml', f'- RSS：{BASE}/rss.xml ｜ JSON Feed：{BASE}/feed.json',
+     '', '## 每日日报（永久链接）', '']
+for d in daylist:
+    evs = [n for n in items if n['d'] == d]
+    L.append(f'- [{d} 安全日报（{len(evs)} 事）]({BASE}/day/{d}.html)：{evs[0]["h"] if evs else ""}')
+L += ['', '## 关于 Fenz.AI', '', 'Fenz.AI 为智能合约、AI 代理与应用提供安全审计。了解审计服务：https://www.fenz.ai']
+(out / 'llms.txt').write_text('\n'.join(L) + '\n')
+
+F = [f'# Fenz News 全量语料（{BASE}）', '', f'收录 {len(items)} 条，{days[0]} 至 {days[-1]}。内容由 AI 辅助整理自公开来源，请以原始来源为准。', '']
+for d in daylist:
+    F.append(f'\n## {d} 安全日报（{BASE}/day/{d}.html）\n')
+    for n in [x for x in items if x['d'] == d]:
+        tags = CATN.get(n['c'], n['c']) + ('｜已遭利用' if n['x'] else '') + (f'｜CVSS {n["s"]:.1f}' if n['s'] else '') + (f'｜{"、".join(n["cve"])}' if n['cve'] else '')
+        F.append(f'### {n["h"]}')
+        F.append(f'- 分类：{tags}')
+        F.append(f'- 事件：{n["what"]}')
+        if n['why']:
+            F.append(f'- 和你有什么关系：{n["why"]}')
+        if n['view']:
+            F.append(f'- Fenz 视角：{n["view"]}')
+        if n['src']:
+            F.append('- 来源：' + ' ; '.join(n['src']))
+        F.append('')
+(out / 'llms-full.txt').write_text('\n'.join(F) + '\n')
+
+# —— 首页注入：JSON-LD / noscript / 归档链接 ——
+site_ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "name": "Fenz News", "alternateName": "Fenz.AI 安全快讯", "url": BASE + "/", "inLanguage": "zh-CN",
+     "description": "Fenz.AI 出品的中文网络安全快讯与每日视频解读。", "publisher": {"@type": "Organization", "name": "Fenz.AI", "url": "https://www.fenz.ai"}},
+    {"@type": "ItemList", "name": "最新安全事件", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/day/{n['d']}.html#{n['id']}", "name": n['h']} for i, n in enumerate(items[:30])]}]}
+ld_tag = f'<script type="application/ld+json">{json.dumps(site_ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'
+ns_items = [n for n in items if n['d'] == daylist[0]]
+noscript = (f'<h1>Fenz News 安全快讯</h1><p>Fenz.AI 出品的中文网络安全快讯与每日视频解读。以下为 {daylist[0]} 最新事件，完整归档见下方链接。</p><ul>'
+            + ''.join(f'<li><a href="/day/{n["d"]}.html#{n["id"]}">{E(n["h"])}</a>（{E(CATN.get(n["c"], n["c"]))}）</li>' for n in ns_items)
+            + '</ul><p>全部日报：<a href="/sitemap.xml">站点地图</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></p>')
+days_nav = '<b>日报归档</b>' + ''.join(f'<a href="/day/{d}.html">{md(d)}</a>' for d in daylist)
+tpl = (HERE / 'index.html').read_text()
+tpl = tpl.replace('<!--LD-->', ld_tag).replace('<!--NOSCRIPT-->', noscript).replace('<!--DAYS-->', days_nav)
+(out / 'index.html').write_text(tpl)
+
+print(len(items), '条', days[0], '→', days[-1], dict(Counter(n['c'] for n in items)), '| 视频', len(vids), '期',
+      '| 日报页', len(daylist), '| 删「中国」', _removed[0], '处')
