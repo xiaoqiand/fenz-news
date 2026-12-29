@@ -13,7 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--src', default=str(pathlib.Path.home() / 'fenz-video/docs'))
 ap.add_argument('--url', default='https://news.fenz.ai')
 ap.add_argument('--out', default=str(HERE / 'docs'))          # GitHub Pages 发布目录
-ap.add_argument('--cname', default='news.fenz.ai')            # 自定义域名；留空则不写 CNAME
+ap.add_argument('--cname', default='')                        # 自定义域名；留空则不写 CNAME。DNS 就绪后改回 'news.fenz.ai'
 ap.add_argument('--video-src', default=str(pathlib.Path.home() / 'fenz-video/video-daily'))
 ap.add_argument('--video-days', type=int, default=30)         # 站内滚动保留最近 N 天视频（Pages 站点有 1GB 硬顶，两语种约 19MB/天）
 a = ap.parse_args()
@@ -183,12 +183,12 @@ def day_html(d):
              f'<meta property="og:title" content="{E(d)} 安全日报 | Fenz News"><meta property="og:type" content="article"><meta property="og:url" content="{BASE}/day/{d}.html">',
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>',
              f'<style>{DAYCSS}</style></head><body><div class="wrap">',
-             f'<header><a href="/"><b>Fenz News</b> 安全快讯</a><span>Fenz.AI 出品</span></header>',
+             f'<header><a href="../"><b>Fenz News</b> 安全快讯</a><span>Fenz.AI 出品</span></header>',
              f'<h1>{E(d)} 安全日报</h1><p class="lead">当天收录 {len(evs)} 起安全事件，每条附来源与 Fenz 审计视角。</p>']
     if v:
         src = v.get('zh') or v.get('en')
-        poster = (' poster="/' + E(v['cover']) + '"') if v.get('cover') else ''
-        parts.append('<div class="vid"><div class="k">视频解读</div><video controls preload="none"' + poster + ' src="/' + E(src) + '"></video></div>')
+        poster = (' poster="../' + E(v['cover']) + '"') if v.get('cover') else ''
+        parts.append('<div class="vid"><div class="k">视频解读</div><video controls preload="none"' + poster + ' src="../' + E(src) + '"></video></div>')
     for n in evs:
         parts.append(f'<article id="{n["id"]}"><div class="m"><span class="cat">{E(CATN.get(n["c"], n["c"]))}</span>'
                      + (' · <span class="hot">已遭利用</span>' if n['x'] else '')
@@ -204,8 +204,8 @@ def day_html(d):
         if n['src']:
             parts.append('<div class="src"><span class="k">来源</span>' + ''.join(f'<a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(u)}</a>' for u in n['src']) + '</div>')
         parts.append('</article>')
-    pn = '<nav class="pn">' + (f'<a href="/day/{older}.html">← {md(older)}</a>' if older else '<span></span>') + (f'<a href="/day/{newer}.html">{md(newer)} →</a>' if newer else '<span></span>') + '</nav>'
-    parts.append(pn + '<footer>内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。视频为 AI 生成。 · <a href="/">返回首页</a> · <a href="/llms.txt">llms.txt</a></footer></div></body></html>')
+    pn = '<nav class="pn">' + (f'<a href="{older}.html">← {md(older)}</a>' if older else '<span></span>') + (f'<a href="{newer}.html">{md(newer)} →</a>' if newer else '<span></span>') + '</nav>'
+    parts.append(pn + '<footer>内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。视频为 AI 生成。 · <a href="../">返回首页</a> · <a href="../llms.txt">llms.txt</a></footer></div></body></html>')
     return ''.join(parts)
 
 for d in daylist:
@@ -263,9 +263,9 @@ site_ld = {"@context": "https://schema.org", "@graph": [
 ld_tag = f'<script type="application/ld+json">{json.dumps(site_ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'
 ns_items = [n for n in items if n['d'] == daylist[0]]
 noscript = (f'<h1>Fenz News 安全快讯</h1><p>Fenz.AI 出品的中文网络安全快讯与每日视频解读。以下为 {daylist[0]} 最新事件，完整归档见下方链接。</p><ul>'
-            + ''.join(f'<li><a href="/day/{n["d"]}.html#{n["id"]}">{E(n["h"])}</a>（{E(CATN.get(n["c"], n["c"]))}）</li>' for n in ns_items)
-            + '</ul><p>全部日报：<a href="/sitemap.xml">站点地图</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></p>')
-days_nav = '<b>日报归档</b>' + ''.join(f'<a href="/day/{d}.html">{md(d)}</a>' for d in daylist)
+            + ''.join(f'<li><a href="day/{n["d"]}.html#{n["id"]}">{E(n["h"])}</a>（{E(CATN.get(n["c"], n["c"]))}）</li>' for n in ns_items)
+            + '</ul><p>全部日报：<a href="sitemap.xml">站点地图</a> · <a href="llms.txt">llms.txt</a> · <a href="rss.xml">RSS</a></p>')
+days_nav = '<b>日报归档</b>' + ''.join(f'<a href="day/{d}.html">{md(d)}</a>' for d in daylist)
 tpl = (HERE / 'index.html').read_text()
 tpl = tpl.replace('<!--LD-->', ld_tag).replace('<!--NOSCRIPT-->', noscript).replace('<!--DAYS-->', days_nav)
 (out / 'index.html').write_text(tpl)
