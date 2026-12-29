@@ -236,7 +236,7 @@ $('player').addEventListener('click',e=>{if(e.target.id=='player'||e.target.clos
 $('q').addEventListener('input',e=>{q=e.target.value.trim();lim=20;if(location.hash&&location.hash!='#news'){history.replaceState(null,'','#news')}draw()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&$('player').className=='on')closeVid();if(e.key=='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('q').focus()}});
 addEventListener('hashchange',()=>{lim=20;draw();scrollTo(0,0)});
-$('feeds').hidden=/claude/.test(location.hostname);
+{const fe=$('feeds');if(fe)fe.hidden=/claude/.test(location.hostname);}
 rail();draw();
 }</script>
 </body>
