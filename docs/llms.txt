@@ -2,13 +2,14 @@
 
 > Fenz.AI 出品的中文网络安全快讯：每日汇集漏洞、数据泄露、网络攻击、供应链、AI 与 Web3 安全事件，每条附原始来源与 Fenz 审计视角，并配每日视频解读。内容由 AI 辅助整理自公开来源，事件可能有后续更新，请以原始来源和厂商公告为准。
 
-- 收录事件：154 条，覆盖 2026-12-06 至 2026-12-28
+- 收录事件：163 条，覆盖 2026-12-06 至 2026-12-29
 - 全量语料：https://news.fenz.ai/llms-full.txt
 - 站点地图：https://news.fenz.ai/sitemap.xml
 - RSS：https://news.fenz.ai/rss.xml ｜ JSON Feed：https://news.fenz.ai/feed.json
 
 ## 每日日报（永久链接）
 
+- [2026-12-29 安全日报（9 事）](https://news.fenz.ai/day/2026-12-29.html)：谷歌证实两款Gemini模型代码被窃
 - [2026-12-28 安全日报（3 事）](https://news.fenz.ai/day/2026-12-28.html)：Claude桌面版隐藏设备检测引争议
 - [2026-12-24 安全日报（10 事）](https://news.fenz.ai/day/2026-12-24.html)：PaperCut打印服务器正遭零日攻击
 - [2026-12-23 安全日报（6 事）](https://news.fenz.ai/day/2026-12-23.html)：交易所Paribu热钱包被盗

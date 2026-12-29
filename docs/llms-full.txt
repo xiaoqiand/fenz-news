@@ -1,6 +1,72 @@
 # Fenz News 全量语料（https://news.fenz.ai）
 
-收录 154 条，2026-12-06 至 2026-12-28。内容由 AI 辅助整理自公开来源，请以原始来源为准。
+收录 163 条，2026-12-06 至 2026-12-29。内容由 AI 辅助整理自公开来源，请以原始来源为准。
+
+
+## 2026-12-29 安全日报（https://news.fenz.ai/day/2026-12-29.html）
+
+### 谷歌证实两款Gemini模型代码被窃
+- 分类：AI 安全
+- 事件：谷歌 12 月 29 日公告称，12 月 24 日至 25 日，攻击者利用一个涉及员工凭证的漏洞，进入一处独立的云端测试环境，复制了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的部分版本代码。谷歌表示已切断对方访问并配合执法调查，未发现模型被篡改，也未发现客户、用户或训练数据被未授权访问。攻击者身份尚未公布。
+- 和你有什么关系：测试环境往往不如生产环境受重视，却可能放着同样值钱的东西。普通用户目前无需操作，开发团队应检查测试环境的权限。
+- Fenz 视角：从审计角度看，该查测试环境的员工凭证权限、有效期和代码批量导出告警；根因类别偏向身份与访问控制，具体漏洞细节谷歌尚未公开。
+- 来源：https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/ ; https://therecord.media/google-gemini-cyberattack-ai ; https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html
+
+### 荷比多家银行因网络安全问题限制服务
+- 分类：网络攻击
+- 事件：荷兰公共部门银行 BNG 确认发生安全事件，自 12 月 28 日起将部分系统下线，多个市镇的福利金发放受阻。Ayvens、NIBC 以及比利时的 Degroof Petercam、Nagelmackers 也预防性关闭了部分线上服务，NIBC 在 29 日下午恢复储蓄账户登录。BNG 仍在调查是否存在未授权访问，荷兰国家网络安全中心尚不能确认这些事件是否相关。
+- 和你有什么关系：受影响的不只是网银登录，还有等着领福利金和生活费的居民。荷兰银行业协会说明，系统下线不代表账户里的钱消失或余额改变。
+- Fenz 视角：该查各机构共用的中间件、外包商和对外接口；多家同时下线，可能与共同依赖有关，但目前没有官方结论。
+- 来源：https://nos.nl/liveblog/2645724-sommige-gemeenten-kunnen-geen-uitkeringen-betalen-cyberincident-bij-drie-banken ; https://nltimes.nl/2026/12/29/possible-hacks-dutch-banks-bng-ayvens-nibc-also-experiences-login-issues ; https://thenextweb.com/news/three-dutch-banks-offline-cybersecurity-threats
+
+### 韩国出入境网站遇袭 近40万条记录或外泄
+- 分类：数据泄露
+- 事件：韩国法务部 12 月 29 日通报，电子旅行许可（K-ETA）、签证门户和 Hi Korea 三个网站在 12 月 13 日至 19 日间遭到攻击，约 39.8 万条外国人记录可能外泄。其中签证申请约 35.2 万条、居留信息约 3.4 万条、K-ETA 申请约 1.2 万条。法务部已致歉、通知受影响者，并请警方调查。
+- 和你有什么关系：可能外泄的信息包括姓名、出生日期、国籍、护照号和联系方式。近期申请过韩国签证或 K-ETA 的人，要警惕冒充出入境部门的邮件和电话。
+- Fenz 视角：该查对外查询接口的越权访问、频率限制和批量读取告警；官方只提到「异常访问」，具体根因尚未公布。
+- 来源：https://www.koreatimes.co.kr/southkorea/law-crime/20261229/about-398000-records-of-foreign-nationals-likely-leaked-in-cyberattacks-on-immigration-site ; https://www.koreajoongangdaily.com/korea/justice-ministry-cyberattack-leaks-data-of-398000-foreigners/13046028 ; https://www.usnews.com/news/world/articles/2026-12-29/south-korea-says-398-000-foreigners-personal-information-leaked-in-website-hacks
+
+### 思杰云服务遭入侵 客户凭证需全部更换
+- 分类：网络攻击｜CVSS 9.8｜CVE-2026-90436
+- 事件：思杰（Citrix）12 月 28 日披露，其终端管理云服务在 12 月 24 日遭入侵，客户数据被复制。攻击者利用了已停止维护的 Apache Axis 1.4 组件漏洞，触及客户数据库和备份。思杰要求客户无论是否收到通知，都更换存放在该服务中的密钥、令牌、证书和目录凭证。
+- 和你有什么关系：企业用这类服务管理员工的手机和电脑，外泄内容可能包括姓名、邮箱、手机号和设备位置记录。员工近期要提防冒充公司技术部门的消息。
+- Fenz 视角：该查产品里是否还藏着停止维护的组件；这个漏洞 11 月 18 日就已列入美国官方在野利用目录，说明第三方组件清单和修复时限没有跟上。
+- 来源：https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/ ; https://therecord.media/citrix-cyberattack-breach-cloud ; https://nvd.nist.gov/vuln/detail/CVE-2026-90436
+
+### 美国怀俄明州因网络攻击进入紧急状态
+- 分类：网络攻击
+- 事件：怀俄明州州长 12 月 28 日宣布进入紧急状态，原因是州政府系统在 12 月接连遭到网络攻击。州长确认部分个人信息已被取走，涉及州雇员和公众，具体范围仍在调查。州政府已调动国民警卫队人员协助。
+- 和你有什么关系：攻击曾影响薪资系统、拖延对供应商的付款，并迫使部分政府网站下线。当地居民应留意账户异常和索要个人信息的陌生来电。
+- Fenz 视角：官员称攻击者试图窃取网站的「机器密钥」，因此除了打补丁，还该查密钥是否已轮换；只补漏洞不换密钥，对方仍可能再次进入。
+- 来源：https://wtop.com/national/2026/12/personal-data-compromised-in-recent-cyberattacks-on-wyomings-state-servers/ ; https://oilcity.news/general/2026/12/28/wyoming-governor-gordon-declares-state-of-emergency-after-cyber-attacks/ ; https://thehill.com/homenews/state-watch/6305336-wyoming-cyberattacks-state-of-emergency/
+
+### 打印管理软件PaperCut发布紧急补丁
+- 分类：漏洞｜CVSS 9.2｜CVE-2026-160619、CVE-2026-1606207
+- 事件：这是此前零日攻击的新进展：PaperCut 于世界协调时 12 月 28 日 23 时发布 26.0.8 和 25.0.15 两个版本，处理 7 个漏洞。官方称已知有少量针对联网服务器的攻击，攻击者最多串联 4 个漏洞实现远程执行代码。官方同时说明，尚未确认每个漏洞都被用于攻击。
+- 和你有什么关系：很多学校和企业用它管理打印。管理员应尽快升级，24.x 及更早版本没有单独补丁，需要升级到新版本。
+- Fenz 视角：该查打印服务器是否直接暴露在公网，并在升级后排查入侵痕迹；根因涉及不安全的反序列化，以及用户名规范化导致的权限混淆。
+- 来源：https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/ ; https://nvd.nist.gov/vuln/detail/CVE-2026-160619 ; https://nvd.nist.gov/vuln/detail/CVE-2026-160620
+
+### Ansible Galaxy遭入侵 平台持续下线
+- 分类：网络攻击
+- 事件：自动化代码共享平台 Ansible Galaxy 的社区团队 12 月 28 日更新公告，称平台因安全事件继续下线调查。安全公司 Lava 称，攻击发生在 12 月 7 日，26 日才被发现并上报。StepSecurity 分析发现，攻击代码瞄准了平台数据库里用户的 GitHub 授权令牌，但未在用户会安装的内容中发现恶意改动，另有 9 个被替换的文件无法找回核对。
+- 和你有什么关系：大量运维团队从这里下载自动化脚本。用 GitHub 账号登录过的开发者，建议撤销它的授权，并核对 12 月 7 日之后下载的内容。
+- Fenz 视角：该查导入流程是否会执行用户上传的代码，以及执行环境能否读到生产凭证；属于供应链平台隔离不足，官方尚未公布最终根因。
+- 来源：https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041 ; https://lava.security/blog/ansible-galaxy-compromise ; https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure
+
+### 工业自动化巨头菲尼克斯电气遇袭
+- 分类：网络攻击
+- 事件：德国工业自动化企业菲尼克斯电气（Phoenix Contact）12 月 28 日发布声明，确认遭到网络攻击且部分数据被窃。公司称攻击特征显示对方在为勒索攻击做准备，已预防性关闭 IT 系统，预计影响持续到本周。目前没有迹象显示关键业务数据被取走，被窃数据的具体内容仍在核查。
+- 和你有什么关系：它的连接器和控制设备用在大量工厂里。合作企业应留意供货沟通，并通过已知联系人核实以此次事件为由的邮件。
+- Fenz 视角：该查办公网与生产、产品发布环境是否隔离，以及与供应商之间的远程连接；入侵途径尚未公布，目前也没有产品受影响的说法。
+- 来源：https://www.phoenixcontact.com/en-us/events-and-news/news/it-security-incident-at-phoenix-contact ; https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/ ; https://hol.org/blog/phoenix-contact-it-security-incident
+
+### AI智能体UI-TARS组件满分漏洞遭利用
+- 分类：AI 安全｜已遭利用｜CVSS 10.0｜CVE-2026-81735
+- 事件：安全公司 Pluto 于 12 月 28 日复核确认，字节跳动开源智能体项目 UI-TARS 的相关 npm 组件，最新版仍带有一个满分漏洞。该漏洞 8 月已公开，修复 7 月就合入了源码，却一直没有发布到 npm。漏洞情报机构 VulnCheck 已于 12 月 26 日将其列入在野利用库，具体攻击细节未公开。
+- 和你有什么关系：这些组件让 AI 助手执行命令和读写文件。以网络方式运行时，它们默认监听所有网卡且不要求认证，能连上端口的人就可能执行命令。
+- Fenz 视角：该查智能体工具服务的监听地址和认证设置，并核对源码修复是否真正进入发布包；根因是关键功能缺少认证，用 npm 更新目前解决不了。
+- 来源：https://pluto.security/blog/cvss-10-in-bytedance/ ; https://nvd.nist.gov/vuln/detail/CVE-2026-81735 ; https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution
 
 
 ## 2026-12-28 安全日报（https://news.fenz.ai/day/2026-12-28.html）
