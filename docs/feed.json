@@ -6,6 +6,120 @@
  "feed_url": "https://news.fenz.ai/feed.json",
  "items": [
   {
+   "id": "n20261231-62295",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-62295",
+   "title": "法国内政部关闭公开网站三天",
+   "content_text": "负责驾照、身份证和护照业务的法国证件机构 France Titres 遭入侵，驾照申请服务12月30日晚暂停。31日内政部确认个人数据可能被盗，并宣布旗下面向公众的网站关闭三天进行检查。税务网站也预防性关闭到1月4日早上，税务部门称该网站本身未发现入侵。\n\nFenz 视角：多个政府系统接连出事，应优先排查对外入口、共用账号和批量导出权限，并确认能否单独隔离一个系统，而不必整体关站。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "网络攻击"
+   ],
+   "external_url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html"
+  },
+  {
+   "id": "n20261231-9d9b7",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-9d9b7",
+   "title": "意大利银行服务商跨年关停网银",
+   "content_text": "为200多家银行提供技术服务的意大利 CSE 联盟宣布，从12月31日18点到1月4日7点，预防性暂停网银和手机应用。CSE 在圣诞期间遭攻击后已停过一次服务。其首席执行官称没有客户数据或资金被盗，这一说法目前来自公司自身。\n\nFenz 视角：这是典型的第三方集中风险，银行应审计共用平台的隔离能力，并演练服务商离线时的替代支付渠道。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "网络攻击"
+   ],
+   "external_url": "https://www.quotidiano.net/economia/attacco-hacker-al-consorzio-cse-bloccati-5-milioni-di-clienti-online-nibim10g"
+  },
+  {
+   "id": "n20261231-fe7b6",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-fe7b6",
+   "title": "Anthropic称挡下黑客入侵",
+   "content_text": "人工智能公司 Anthropic 的首席执行官12月30日公开表示，公司在本周的攻击中没有被攻破，并称将把安全列为新一年的首要任务。此前一天，谷歌母公司在监管文件中披露，攻击者于24日至25日进入云端测试环境，复制了两个 Gemini 4 模型的代码。两起事件是否为同一伙人所为，目前没有结论。\n\nFenz 视角：谷歌事件的入口与一个员工凭据有关，说明测试环境也要按生产标准管理，重点查凭据有效期、访问范围和代码批量下载告警。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "网络攻击"
+   ],
+   "external_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+  },
+  {
+   "id": "n20261231-67377",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-67377",
+   "title": "美国提前淘汰两类常用加密算法",
+   "content_text": "美国国家标准与技术研究院12月30日更新时间表，把 P-256、Ed25519 等384位以下的椭圆曲线算法列为弃用。2027年12月31日之后，它们不得再用于新的签名和密钥建立，验证旧签名仍然允许。美国多家机构同时发表联合声明，称人工智能带来的数学发现对传统公钥加密构成一定风险。\n\nFenz 视角：第一步是盘点加密资产，弄清哪些系统还在用小曲线生成新签名或新密钥，再安排向抗量子算法迁移。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "网络攻击"
+   ],
+   "external_url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+  },
+  {
+   "id": "n20261231-f5efc",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-f5efc",
+   "title": "荷兰BNG银行服务中断至下周一",
+   "content_text": "这是此前事件的新进展。主要服务地方政府的荷兰 BNG 银行12月31日表示，服务中断将持续到下周一，届时再公布最新情况。银行已和荷兰国际集团 ING 开通快速通道，让市政府等客户临时开户付款，并称已知的紧急付款客户都找到了替代办法。攻击细节仍未公布。\n\nFenz 视角：关键付款不能只依赖一个门户，公共机构应提前准备备用银行账户，并定期演练切换。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "网络攻击"
+   ],
+   "external_url": "https://www.bngbank.nl/nieuws/verstoring-bereikbaarheid-mijn-bng-bank"
+  },
+  {
+   "id": "n20261231-4b288",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-4b288",
+   "title": "GitHub紧急修复自动化流程漏洞",
+   "content_text": "代码托管平台 GitHub 的首席技术官12月30日披露，自动化服务 Actions 存在潜在安全问题，可能让攻击者控制部分工作流。修复期间服务可用性一度下降，目前已完成修复并恢复正常。GitHub 没有说明漏洞细节，也没有说明是否有人利用过。\n\nFenz 视角：问题出在平台控制层，用户无法自行修补，但可以收紧工作流权限、改用短期凭据，并回看近期的异常运行记录。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "供应链"
+   ],
+   "external_url": "https://x.com/Vlad_GitHub/status/2138433630821396500"
+  },
+  {
+   "id": "n20261231-48e2b",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-48e2b",
+   "title": "Zoho客户资料遭窃取",
+   "content_text": "企业软件公司 Zoho 12月30日发布公告，称两名美国员工被社会工程手法骗走登录凭据，攻击者随后复制了内部客户往来记录。可能涉及姓名、联系方式、订阅和付款明细。公司称密码、银行卡号和客户存放在应用里的数据没有泄露，受影响客户数未公布。\n\nFenz 视角：根因是人员账号被骗，应检查客服岗位是否启用防钓鱼登录，以及单个账号能否批量导出客户记录。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "网络攻击"
+   ],
+   "external_url": "https://www.zoho.com/blog/general/security-notice.html"
+  },
+  {
+   "id": "n20261231-cf57c",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-cf57c",
+   "title": "美国通报八个在野漏洞 涉vCenter",
+   "content_text": "美国网络安全和基础设施安全局12月30日把八个漏洞加入已知在野利用目录，涉及 Trellix HX 控制台、VMware vCenter 和此前报道过的 PaperCut。其中三个 Trellix 漏洞可以串联，绕过登录并执行代码。vCenter 漏洞需要管理员权限才能利用，目前没有公开的攻击细节。\n\nFenz 视角：安全和管理平台权限极高，应先确认管理界面没有暴露在公网，打补丁后还要排查是否已被入侵。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "漏洞",
+    "CVE-2026-13403",
+    "CVE-2026-107101",
+    "CVE-2026-1495668"
+   ],
+   "external_url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "id": "n20261231-a86bf",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-a86bf",
+   "title": "HaloPSA漏洞列入在野利用目录",
+   "content_text": "美国网络安全和基础设施安全局12月31日确认，运维服务软件 HaloPSA 的登录绕过漏洞已被利用。攻击代码在27日公开，安全公司 Huntress 次日就观察到攻击。官方托管版已修复，自建用户需要升级到 2.250.115 稳定版或 2.264.9 测试版。\n\nFenz 视角：根因是匿名工单接口过度信任请求参数，补丁不会清除已被创建的后门，要逐一核对管理员账号和接口密钥。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "漏洞",
+    "CVE-2026-160777223"
+   ],
+   "external_url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+  },
+  {
+   "id": "n20261231-cec93",
+   "url": "https://news.fenz.ai/day/2026-12-31.html#n20261231-cec93",
+   "title": "途易航空乘客资料遭访问",
+   "content_text": "途易航空12月30日通知客户，有人通过外部供应商进入航班预订系统，访问了订票和乘客信息。据报道，访问发生在12月6日至11日。公司称可能涉及联系方式和预订信息，部分情况下还包括有限的付款或旅行证件信息，受影响人数未公布。\n\nFenz 视角：入口在外部供应商，航空公司应审查第三方能看到哪些证件字段、保留多久，以及异常查询能否及时告警。",
+   "date_published": "2026-12-31T12:00:00+08:00",
+   "tags": [
+    "数据泄露"
+   ],
+   "external_url": "https://travelweekly.co.uk/news/-tui-airline-passenger-data-accessed-in-cyber-attack"
+  },
+  {
    "id": "n20261230-f862b",
    "url": "https://news.fenz.ai/day/2026-12-30.html#n20261230-f862b",
    "title": "法国国民议会网站遭篡改 检方展开调查",
@@ -571,118 +685,6 @@
     "CVE-2026-127227"
    ],
    "external_url": "https://access.redhat.com/security/cve/CVE-2026-127227"
-  },
-  {
-   "id": "n20261221-58c41",
-   "url": "https://news.fenz.ai/day/2026-12-21.html#n20261221-58c41",
-   "title": "雀巢泄露进展：约百万邮箱被收录",
-   "content_text": "新进展：数据泄露查询平台 HIBP（Have I Been Pwned）于 12 月 20 日收录了雀巢泄露数据。来源是勒索团伙 The Cabal 公开的雀巢员工及外部访客目录，涉及姓名、邮箱、电话、职位等。雀巢 12 月 10 日已确认遭未授权访问，但至今没有公布受影响人数；另一团伙据称索要 8000 万美元赎金，未经证实。\n\nFenz 视角：目录被整体导出，说明身份目录的读取权限管得太松。企业应审计访客账号和应用对目录的读取范围，并防范冒充雀巢的钓鱼邮件。",
-   "date_published": "2026-12-21T12:00:00+08:00",
-   "tags": [
-    "数据泄露"
-   ],
-   "external_url": "https://haveibeenpwned.com/Breach/Nestle"
-  },
-  {
-   "id": "n20261221-59948",
-   "url": "https://news.fenz.ai/day/2026-12-21.html#n20261221-59948",
-   "title": "慢雾警告iPhone窃币漏洞转向无差别攻击",
-   "content_text": "区块链安全公司慢雾（SlowMist）的首席信息安全官 12 月 21 日发文称，此前定向使用的 iPhone 漏洞利用套件 Coruna 和 DarkSword，已转向通过被入侵的银行、新闻、外卖等网站和应用发起无差别攻击。目标是未更新系统的 iPhone，用来窃取加密钱包资产。苹果此前已发布修复，最新系统不受这些网页攻击影响。\n\nFenz 视角：根因是大量设备停留在旧版本，加上网站被入侵后挂马。用户应把系统更新到设备支持的最新版本，网站运营方要修补已知漏洞，并收紧对外暴露的服务。",
-   "date_published": "2026-12-21T12:00:00+08:00",
-   "tags": [
-    "Web3"
-   ],
-   "external_url": "https://x.com/im23pds/status/2134846127094808660"
-  },
-  {
-   "id": "n20261221-a7b03",
-   "url": "https://news.fenz.ai/day/2026-12-21.html#n20261221-a7b03",
-   "title": "谷歌短信RCS零点击漏洞链公开",
-   "content_text": "研究员 Gabriele Digregorio 12 月 21 日公开技术细节：利用 RCS（富通信服务）附件的路径穿越等多处缺陷，不需要用户任何操作，就能在安卓版 Google Messages 进程内执行原生代码。该问题 9 月已报告给谷歌，入口漏洞和关键组件已在新版应用里修复，但研究员称链条中仍有部分环节未修。目前没有发现在野利用，也还没有分配 CVE 编号。\n\nFenz 视角：根因是文件名没有做规范化处理，加上内置脚本解释器扩大了攻击面。移动端开发者处理不可信附件时，必须清洗路径并去掉多余的解释执行组件。",
-   "date_published": "2026-12-21T12:00:00+08:00",
-   "tags": [
-    "漏洞"
-   ],
-   "external_url": "https://towerofhanoi.it/writeups/google-messages-rcs-rce/"
-  },
-  {
-   "id": "n20261221-ebb3c",
-   "url": "https://news.fenz.ai/day/2026-12-21.html#n20261221-ebb3c",
-   "title": "欧洲之星因供应商应用遭入侵泄露数据",
-   "content_text": "欧洲之星（Eurostar）于 12 月 19 日发布公告，称其运营团队使用的一个外部供应商应用 12 月 17 日出现未授权访问。可能泄露的包括乘客姓名、邮箱，以及 12 月预订行程的日期、线路、座位等信息。公司表示支付、护照和密码信息未受影响，没有公布受影响人数。\n\nFenz 视角：这又是一起第三方供应商成为短板的案例。企业应把供应商应用纳入数据最小化和访问审计范围，乘客应只通过官方 App 核实订单。",
-   "date_published": "2026-12-21T12:00:00+08:00",
-   "tags": [
-    "数据泄露"
-   ],
-   "external_url": "https://press.eurostar.com/information-on-data-security-incident/?lang=eng&country=UK"
-  },
-  {
-   "id": "n20261221-94986",
-   "url": "https://news.fenz.ai/day/2026-12-21.html#n20261221-94986",
-   "title": "利比亚国有电信遭网络攻击 政府网站受阻",
-   "content_text": "利比亚当局 12 月 20 日（周日）发布声明，称国有电信与技术公司 LTT 的服务器遭网络攻击，多个政府网站访问中断。国家应急响应中心 LY-CERT 正与 LTT 一起处置、溯源并恢复服务，目前没有公布受影响网站的范围，也没有团伙认领。\n\nFenz 视角：根因还没有公开。这类事件应重点排查托管平台的隔离措施，以及对外暴露的管理面，同时评估政府站点是否过度依赖单一托管商。",
-   "date_published": "2026-12-21T12:00:00+08:00",
-   "tags": [
-    "网络攻击"
-   ],
-   "external_url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted"
-  },
-  {
-   "id": "n20261220-38047",
-   "url": "https://news.fenz.ai/day/2026-12-20.html#n20261220-38047",
-   "title": "欧盟联合声明：AI攻击框架已现身",
-   "content_text": "12 月 18 日，欧盟网络安全局（ENISA）、欧盟 CSIRT（计算机安全事件响应团队）网络和欧洲刑警组织发表联合声明。声明称 AI 已从「顾问」变成能自主执行多步攻击的「操作者」，多个成员国已处置与这类智能体攻击框架有关的事件，其中包括利用 IIS 漏洞 NemesIIS 的一波攻击潮。ENISA 同时就《防御 AI 驱动威胁技术建议》草案征求意见，截止日期为 2027 年 1 月 21 日。\n\nFenz 视角：这意味着防守方要按「机器速度」重新评估暴露面。应优先清理暴露在公网的服务和泄露的密钥，回收智能体和服务账号的过多权限，并保护好备份。",
-   "date_published": "2026-12-20T12:00:00+08:00",
-   "tags": [
-    "AI 安全",
-    "CVE-2026-142748"
-   ],
-   "external_url": "https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union"
-  },
-  {
-   "id": "n20261220-9d44f",
-   "url": "https://news.fenz.ai/day/2026-12-20.html#n20261220-9d44f",
-   "title": "SUOMIRAT后门借假验证页传播",
-   "content_text": "Elastic 安全实验室 12 月 18 日披露了 Rust 语言编写的新后门 SUOMIRAT。它借被入侵 WordPress 网站上的 ClickFix 假验证页传播（诱导用户自己粘贴并运行命令），通过合法签名程序侧载运行，还带有可由操作者手动触发、经网络共享扩散的蠕虫模块。Elastic 接管了 3 个命令控制域名，约两周内观察到来自 10 个国家、170 个 IP 的回连，其中约 79% 在美国。\n\nFenz 视角：这类攻击没有利用漏洞，靠的是让用户亲手执行命令。企业应限制普通用户运行 PowerShell 和「运行」对话框，并监控签名程序加载异常 DLL（动态链接库）的侧载行为。",
-   "date_published": "2026-12-20T12:00:00+08:00",
-   "tags": [
-    "恶意软件"
-   ],
-   "external_url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
-  },
-  {
-   "id": "n20261220-31849",
-   "url": "https://news.fenz.ai/day/2026-12-20.html#n20261220-31849",
-   "title": "PyPI现14个钱包主题窃密包",
-   "content_text": "安全公司 OX Security 12 月 18 日披露：同一个攻击者用 4 个 PyPI（Python 官方软件包仓库）账号，在约 40 分钟内上传了 14 个伪装成加密钱包工具的包，例如 web3-wallet-utils、py-solana-wallet。这些包在被导入时就会窃取环境变量里的密钥、.npmrc 和 .git-credentials 等凭据文件、Solana 密钥对和助记词文件。OX 的时间线显示这些包当天 15:19（UTC）已从 PyPI 下架，但文章结论部分写的是「仍在线」，前后说法不一致。\n\nFenz 视角：这类恶意包「一导入就执行」，依赖审核不能只看下载量。应锁定依赖版本，在 CI 里隔离密钥，并对新出现、名称相近的包设置拦截规则。",
-   "date_published": "2026-12-20T12:00:00+08:00",
-   "tags": [
-    "供应链"
-   ],
-   "external_url": "https://www.ox.security/blog/one-actor-four-pypi-accounts-fourteen-wallet-themed-packages-steal-credentials-on-import/"
-  },
-  {
-   "id": "n20261219-cc0b3",
-   "url": "https://news.fenz.ai/day/2026-12-19.html#n20261219-cc0b3",
-   "title": "英国税务局旧漏洞致850万条记录外泄",
-   "content_text": "12月18日，英国税务海关总署（HMRC）公开回应数据监管机构的训诫，表示全盘接受调查结论。攻击者在2023年下半年利用2017年就已公开的Oracle WebLogic服务器漏洞，取走了姓名、地址和联系时间等记录。据The Record报道，2023年3月就有第三方提醒过这个漏洞，HMRC至今没有逐一通知当事人，也不打算补发通知。\n\nFenz 视角：根因属于已知漏洞长期未修：审计时应重点查那些以“系统快迁移了”为由接受的风险，看有没有到期日、补偿措施和复核人。",
-   "date_published": "2026-12-19T12:00:00+08:00",
-   "tags": [
-    "数据泄露",
-    "CVE-2017-10271"
-   ],
-   "external_url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident"
-  },
-  {
-   "id": "n20261219-274c4",
-   "url": "https://news.fenz.ai/day/2026-12-19.html#n20261219-274c4",
-   "title": "波兰能源巨头Orlen遭勒索软件攻击",
-   "content_text": "12月17日，Orlen确认基础设施遭到严重网络攻击，部分加油站刷卡受影响，立陶宛子公司一度关闭全部30座加油站。波兰数字事务部长确认攻击使用了勒索软件。最新进展是，Orlen于12月18日宣布受影响的油库已全部恢复运行；攻击者身份尚无官方定论。\n\nFenz 视角：该查的是办公网、支付系统和油库调度之间的隔离，以及断网后能否手动维持供油，并定期演练。",
-   "date_published": "2026-12-19T12:00:00+08:00",
-   "tags": [
-    "恶意软件"
-   ],
-   "external_url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/orlen-stanal-na-nogi-o-cyberataku"
   }
  ]
 }
